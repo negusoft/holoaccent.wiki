@@ -28,3 +28,12 @@ You have to add the following code to EVERY ACTIVITY in your project:
     	return mResourceHelper.getResources(this, super.getResources());
     }
 ```
+### 4. Change the default color
+You are now set up. To change the color of your choice, you have to override the "@color/key" color. For example, to set the accent color to red, create a "holoaccent_color.xml" file under the "res/values" directory with the following content:
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="key">#ff0000</color>
+</resources>
+```
+Change the value of and run the app again to see the result.
