@@ -22,18 +22,21 @@ Then apply the theme to your application like this:
 ### 3. Add the resource management to your activities
 You have to add the following code to EVERY ACTIVITY in your project:
 ``` java
-    private final ResourceHelper mResourceHelper = new ResourceHelper();
+    private final AccentHelper mAccentHelper = new AccentHelper();
     @Override
     public Resources getResources() {
-    	return mResourceHelper.getResources(this, super.getResources());
+    	return mAccentHelper.getResources(this, super.getResources());
     }
 ```
 ### 4. Change the default color
-You are now set up. To change the color of your choice, you have to override the "@color/key" color. For example, to set the accent color to red, create a "holoaccent_color.xml" file under the "res/values" directory with the following content:
+You are now set up. To change the color of your choice, you have to override the "@color/key" and "@color/key_translucent" colors. For example, to set the accent color to red, create a "holoaccent_color.xml" file under the "res/values" directory with the following content:
 ``` xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="key">#ff0000</color>
+    <color name="key_translucent">#66ff0000</color>
 </resources>
 ```
-Change the value of and run the app again to see the result.
+Note that the value of "key" and "key_translucent" is the same, except that the second one contains "66" before, which indicates the opacity of the color.
+
+Change these values and run the app again to see the result.
