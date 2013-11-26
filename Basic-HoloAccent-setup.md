@@ -1,4 +1,4 @@
-This document explains the steps to use HoloAccent on your project. Remember that this is only valid for projects with a minimum SDK version of 11 (HoneyComb 3.0) or higher. It is also a basic setup, more advanced topics are discussed in other documents.
+This document explains the steps to use HoloAccent on your project. Remember that this is only valid for projects with a minimum SDK version of 14 (Ice Cream Sandwich 4.0) or higher. It is also a basic setup, more advanced topics are discussed in other documents.
 
 ###  1. Add HoloAccent to your project as a library
 On Eclipse, add the project to your workspace through "File > New > Project..." and select "Android Project From Existing Source" find the HoloAccent directory and accept. Then, right click on you project and select "Properties", there go to the "Android" section. There, press "Add..." and select HoloAccent from the list.
