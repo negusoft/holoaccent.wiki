@@ -5,4 +5,5 @@ If you are new to HoloAccent, you can start by the [basic setup guide](https://g
 Soon enough the following guides will also be available:
 - HoloAccent dialogs
 - Multiple accent colors in a project
+- Preferences
 - Tips & Tricks
