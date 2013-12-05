@@ -1,0 +1,99 @@
+Now that you have set up your project and you know how to use the library, you can read this document to learn about some features that might be useful for your app.
+
+### AccentSwitch
+
+The library provides its own implementation of the native Switch widget. The advantage is that it is properly styled. To use it just reference it in your layout xml file providing the full classpath:
+```xml
+<com.negusoft.holoaccent.widget.AccentSwitch
+	android:id="@+id/switch"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content" />
+```
+And you can instanciate it in code too, of course. Note that the widget will always have the _Jelly Bean style_ instead of _the Ice Cream Sandwich style_.
+
+
+### Colored Buttons
+
+By applying the HoloAccent them, your buttons will have the accent color applied when pressed or focused. On top of that, you can make use of the provided themes to make your buttons colored (in stead of the default grey).
+
+To apply it you have to set the style of your button to the attribute **coloredButtonStyle** or **coloredBrightButtonStyle**, depending on the variant you want:
+
+- Colored Button (Default): coloredButtonStyle
+
+	Dark accent color background and the accent color with a glow when pressed. 
+
+- Bright Colored Button: coloredBrightButtonStyle
+
+	Accent color background and dimmed with a glow when pressed.
+
+In the following example, there is a simple layout with three button. The first one with the _default_ style, the second is _colored_ and the third one has a _bright colored_ style.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical" >
+	<Button
+		android:id="@+id/defaultButton"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="Default" />
+	<Button
+		android:id="@+id/coloredButton"
+		style="?attr/coloredButtonStyleSmall"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="Colored" />
+	<Button
+		android:id="@+id/coloredBrightButton"
+		style="?attr/coloredBrightButtonStyle"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="Colored Bright" />
+</LinearLayout>
+```
+
+
+### Indeterminate Progress Indicator
+
+It is also good to know that there is a little "enhancement" in the indeterminate horizontal progress indicator animation. The default animations show gaps moving from left to right. These gaps start slowly, they speed up until the middle and they slow down again towards the end. The problem is that we can only see this effect when the view is big enough. Usually, we will just see the first part of the animation, that means, the gaps accelerate until they disappear.
+
+HoloAccent fixes this by showing the whole animation even when the widget is small. On top of that, the size of the gaps is constant no matter what the size of the widget but respecting the size of the gaps.
+
+If you don't like this feature and you want to respect the original style, you have to turn to false the _enhancedIndeterminateProgress_ attribute. To do so, extend the HoloAccent theme (if you are not doing so already):
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+	<style name="MyTheme" parent="Theme.HoloAccent.Light">
+		<item name="enhancedIndeterminateProgress">false</item>
+	</style>
+</resources>
+```
+
+Note that we are applying the _Theme.HoloAccent.Light_ theme but you can choose the variant you prefer. And of course, you will have to apply the theme in the _AndroidManifest_ file as usual.
+
+
+### Extend HoloAccent Themes
+
+Last but not least, it is encouraged to extend the HoloAccent themes to meet your needs and further customize the UI. You can do this as you would do with the default android themes. Create your style that extends the HoloAccent theme of your choice and modify the attributes you want.
+
+In the following example we will extend Theme.HoloAccent.Light. We set the accent color to a bright red and change actionbar background to a light red. We will customize the default button background with a cool background that our designer created:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+	<style name="RedTheme" parent="Theme.HoloAccent.Light">
+		<item name="accentColor">#ff0000</item>
+		<item name="accentColorTranslucent">#66ff0000</item>
+		<item name="android:actionBarStyle">@style/RedActionBarStyle</item>
+		<item name="android:buttonStyle">@style/CoolButtonStyle</item>
+	</style>
+	<style name="RedActionBarStyle" parent="android:Widget.Holo.ActionBar">
+		<item name="android:background">#ff8888</item>
+	</style>
+	<style name="CoolButtonStyle" parent="android:Widget.Holo.Button">
+		<item name="android:background">@drawable/cool_button_background</item>
+	</style>
+</resources>
+```
+As usual, don't forget to apply the _RedTheme_ in the _AndroidManifest_ file.
