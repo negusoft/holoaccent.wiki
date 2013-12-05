@@ -9,22 +9,19 @@ The library provides its own implementation of the native Switch widget. The adv
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content" />
 ```
-And you can instanciate it in code too, of course. Note that the widget will always have the _Jelly Bean style_ instead of _the Ice Cream Sandwich style_.
+And you can instanciate it in code too, of course. Note that the widget will always have the _Jelly Bean style_ (square thumb) instead of the _Ice Cream Sandwich style_ (trapezoid/triangle thumb).
 
 
 ### Colored Buttons
 
-By applying the HoloAccent them, your buttons will have the accent color applied when pressed or focused. On top of that, you can make use of the provided themes to make your buttons colored (in stead of the default grey).
+By applying the HoloAccent them, your buttons will have the accent color applied when pressed or focused. Even if you explicitly specify any of the styles provided natively by android (_buttonStyle_, _buttonStyleSmall_, _buttonStyleInset_, _buttonStyleToggle_, _borderlessButtonStyle_) they will have the accent color set.
 
-To apply it you have to set the style of your button to the attribute **coloredButtonStyle** or **coloredBrightButtonStyle**, depending on the variant you want:
+Apart from those, HoloAccent provides some additional colorful button styles:
 
-- Colored Button (Default): coloredButtonStyle
-
-	Dark accent color background and the accent color with a glow when pressed. 
-
-- Bright Colored Button: coloredBrightButtonStyle
-
-	Accent color background and dimmed with a glow when pressed.
+- **coloredButtonStyle**: Default button with dark accent color background background, bright when pressed.
+- **coloredBrightButtonStyle**: Default button with accent color background, dimmed when pressed.
+- **coloredButtonStyleSmall**: Colored version of buttonStyleSmall.
+- **coloredBrightButtonStyleSmall**: Dark colored version of buttonStyleSmall.
 
 In the following example, there is a simple layout with three button. The first one with the _default_ style, the second is _colored_ and the third one has a _bright colored_ style.
 
@@ -54,6 +51,7 @@ In the following example, there is a simple layout with three button. The first 
 </LinearLayout>
 ```
 
+The same options are available for ImageButton widgets. In this case you will need to apply **coloredImageButtonStyle** or **coloredBrightImageButtonStyle** instead.
 
 ### Indeterminate Progress Indicator
 
