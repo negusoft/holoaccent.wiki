@@ -1,0 +1,9 @@
+Welcome to the HoloAccent wiki!
+
+If you are new to HoloAccent, you can start by the [basic setup guide](https://github.com/negusoft/holoaccent/wiki/Basic-HoloAccent-setup). You can also install the [sample app](http://play.google.com/store/apps/details?id=com.negusoft.holoaccent.example) from the Play Store to get a quick look at the features.
+
+Once you have your project set up, you can get deeper in the following topics:
+- [HoloAccent Dialogs](https://github.com/negusoft/holoaccent/wiki/HoloAccent-Dialogs)
+- [Multiple Accent Colors In a Project](https://github.com/negusoft/holoaccent/wiki/Multiple-Accent-Colors-In-a-Project)
+- [Preferences Activity](https://github.com/negusoft/holoaccent/wiki/Preferences-Activity)
+- [Pro Tips & Tricks](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks)
