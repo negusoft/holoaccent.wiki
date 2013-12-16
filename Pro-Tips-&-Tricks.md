@@ -53,6 +53,32 @@ In the following example, there is a simple layout with three button. The first 
 
 The same options are available for ImageButton widgets. In this case you will need to apply **coloredImageButtonStyle** or **coloredBrightImageButtonStyle** instead.
 
+
+### AccentSearchView
+
+The SearchView is a common widget to provide search functionality in apps by showing an item in the action bar. It is usually hard to customize, so HoloAccent provides the AccentSearchView. Ususally, you will add this component in your menu xml resource. Just replace it by the HoloAccent implementation:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item
+        android:id="@+id/search"
+        android:actionViewClass="com.negusoft.holoaccent.widget.AccentSearchView"
+        android:icon="@android:drawable/ic_menu_search"
+        android:showAsAction="always"
+        android:title="@string/action_search">
+    </item>
+	...
+</menu>
+```
+
+You can declare you variable as SearchView because AccentSearchView is a child of it. This means that you don't need to change your code:
+
+``` java
+Menu menu = ...;
+SearchView searchView = (SearchView)menu.findItem(R.id.search).getActionView();
+```
+
 ### Indeterminate Progress Indicator
 
 It is also good to know that there is a little "enhancement" in the indeterminate horizontal progress indicator animation. The default animations show gaps moving from left to right. These gaps start slowly, they speed up until the middle and they slow down again towards the end. The problem is that we can only see this effect when the view is big enough. Usually, we will just see the first part of the animation, that means, the gaps accelerate until they disappear.
