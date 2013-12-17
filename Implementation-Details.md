@@ -18,7 +18,7 @@ Drawalbes with the accent color are not defined in XML either. The reason is tha
 
 The "Resources" class is extended to override some behavior, in the AccentResources class more precisely. Like this, bitmaps can be modified or replaced at runtime, which gives a big flexibility. This is done in several scenarios:
 
- - **Drawable replacement**: When a drawable is referenced from XML, from a "layer-list" item for example, the system calls getDrawable(). We can just return the correct one in stead. Usually, there is a dummy image which is just one transparent pixel, and it is replaced by a subclass of Drawable defined in code.
+ - **Drawable replacement**: When a drawable is referenced from XML, from a "layer-list" item for example, the system calls getDrawable(). We can just return the correct one in stead. Usually, there is a dummy drawable defined in xml (in 'res/values/ha__drawables.xml'), and it is replaced by a subclass of Drawable defined in code.
 
  - **Tint drawables**: For some complex drawables, instead of completely replacing the drawable, we modify the original image. It is common when there are glow effects in color, like in the CheckBox check mark. To do this, we reference the drawable in XML with a \<bitmap\> element. Then, instead of getDrawable(), openRawResource() is called, and we can process the bitmap before returning it. This is a heavy process so it is only used for border cases.
 
