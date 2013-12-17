@@ -18,10 +18,10 @@ By applying the HoloAccent them, your buttons will have the accent color applied
 
 Apart from those, HoloAccent provides some additional colorful button styles:
 
-- **coloredButtonStyle**: Default button with dark accent color background background, bright when pressed.
-- **coloredBrightButtonStyle**: Default button with accent color background, dimmed when pressed.
-- **coloredButtonStyleSmall**: Colored version of buttonStyleSmall.
-- **coloredBrightButtonStyleSmall**: Dark colored version of buttonStyleSmall.
+- **buttonStyleColored**: Default button with dark accent color background background, bright when pressed.
+- **buttonStyleColoredBright**: Default button with accent color background, dimmed when pressed.
+- **buttonStyleSmallColored**: Colored version of buttonStyleSmall.
+- **buttonStyleSmallColoredBright**: Dark colored version of buttonStyleSmall.
 
 In the following example, there is a simple layout with three button. The first one with the _default_ style, the second is _colored_ and the third one has a _bright colored_ style.
 
@@ -38,20 +38,20 @@ In the following example, there is a simple layout with three button. The first 
 		android:text="Default" />
 	<Button
 		android:id="@+id/coloredButton"
-		style="?attr/coloredButtonStyleSmall"
+		style="?attr/buttonStyleColored"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="Colored" />
 	<Button
 		android:id="@+id/coloredBrightButton"
-		style="?attr/coloredBrightButtonStyle"
+		style="?attr/buttonStyleColoredBright"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="Colored Bright" />
 </LinearLayout>
 ```
 
-The same options are available for ImageButton widgets. In this case you will need to apply **coloredImageButtonStyle** or **coloredBrightImageButtonStyle** instead.
+The same options are available for ImageButton widgets. In this case you will need to apply **imageButtonStyleColored** or **imageButtonStyleColoredBright** instead.
 
 
 ### AccentSearchView
