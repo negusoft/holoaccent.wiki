@@ -98,6 +98,23 @@ If you don't like this feature and you want to respect the original style, you h
 Note that we are applying the _Theme.HoloAccent.Light_ theme but you can choose the variant you prefer. And of course, you will have to apply the theme in the _AndroidManifest_ file as usual.
 
 
+### Explicit Dark Accent Color
+
+Usually, we specify the accent color and a darker variant is derived from it automatically. If we want to explicitly specify the dark version, we can do it with the _accentColorDark_ attribute.
+
+For example, we can extend _Theme.HoloAccent.Light_ and specify a deep red color (#FF0000). We want the dark version to be very dark, so we will specify a red with value #330000:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+	<style name="MyTheme" parent="Theme.HoloAccent.Light">
+		<item name="accentColor">#ff0000</item>
+		<item name="accentColorTranslucent">#66ff0000</item>
+		<item name="accentColorDark">#330000</item>
+	</style>
+</resources>
+```
+
+
 ### Extend HoloAccent Themes
 
 Last but not least, it is encouraged to extend the HoloAccent themes to meet your needs and further customize the UI. You can do this as you would do with the default android themes. Create your style that extends the HoloAccent theme of your choice and modify the attributes you want.
