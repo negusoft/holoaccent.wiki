@@ -9,12 +9,12 @@ The library provides its own implementation of the native Switch widget. The adv
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content" />
 ```
-And you can instanciate it in code too, of course. Note that the widget will always have the _Jelly Bean style_ (square thumb) instead of the _Ice Cream Sandwich style_ (trapezoid/triangle thumb).
+And you can instantiate it in code too, of course. Note that the widget will always have the _Jelly Bean style_ (square thumb) instead of the _Ice Cream Sandwich style_ (trapezoid/triangle thumb).
 
 
 ### Colored Buttons
 
-By applying the HoloAccent them, your buttons will have the accent color applied when pressed or focused. Even if you explicitly specify any of the styles provided natively by android (_buttonStyle_, _buttonStyleSmall_, _buttonStyleInset_, _buttonStyleToggle_, _borderlessButtonStyle_) they will have the accent color set.
+By applying the HoloAccent theme, your buttons will have the accent color applied when pressed or focused. Even if you explicitly specify any of the styles provided natively by android (_buttonStyle_, _buttonStyleSmall_, _buttonStyleInset_, _buttonStyleToggle_, _borderlessButtonStyle_) they will have the accent color set.
 
 Apart from those, HoloAccent provides some additional colorful button styles:
 
