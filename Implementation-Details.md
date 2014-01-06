@@ -11,7 +11,7 @@ Apart from overriding, it adds some attributes that you can take advantage of. S
 
 As long as possible, the drawables are defined in XML, instead of using bitmaps like PNG files. "layer-list" and "shape" objets have been used mostly to define the drawables. It is not possible to use this technique for more complex drawables (like text fields or check boxes).
 
-Drawalbes with the accent color are not defined in XML either. The reason is that the accent is defined in an attribute in the style, and this attribute can't be referenced from an XML resource. The solution to this situation is explained in the following sections.
+Drawables with the accent color are not defined in XML either. The reason is that the accent is defined in an attribute in the style, and this attribute can't be referenced from an XML resource. The solution to this situation is explained in the following sections.
 
 
 ### Drawable Replacement at Runtime
