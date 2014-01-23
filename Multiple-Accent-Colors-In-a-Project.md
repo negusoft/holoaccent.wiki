@@ -68,13 +68,19 @@ Notice that the MainActivity doesn't explicitly specify a 'android:theme' attrib
 
 This method is discouraged and it should only be used for quick testing or just to have some fun. By doing this, some elements that take the color from the theme will show the default value. For example, if you show a dialog from this activity, it will show a wrong accent color.
 
-To apply this method, we will just need to change a bit the code that we add to the activity:
+To apply this method, we will just need to override the _getOverrideAccentColor()_ method in our AccentActivity:
 ``` java
-    private final AccentHelper mAccentHelper = new AccentHelper(Color.RED);
-    @Override
-    public Resources getResources() {
-    	return mAccentHelper.getResources(this, super.getResources());
-    }
+public class MyActivity extends AccentActivity {
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.main);
+	}
+	@Override
+	protected int getOverrideAccentColor() {
+		return Color.RED;
+	}
+}
 ```
 
-The only thing we changed is the constructor of 'AccentHelper'. We pass the Color.RED value to it so the default accent will be overridden by the red color.
+If we don't override the method or it returns 0, the color will be taken from the theme as usual.
