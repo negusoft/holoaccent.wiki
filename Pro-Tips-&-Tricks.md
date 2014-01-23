@@ -1,5 +1,16 @@
 Now that you have set up your project and you know how to use the library, you can read this document to learn about some features that might be useful for your app.
 
+### Setup Without Extending AccentActivity
+
+In case, for any reason, you need to implement an activity that doesn't extend AccentActivity, it is still possible to do so. You need to add the following code to your activity:
+``` java
+    private final AccentHelper mAccentHelper = new AccentHelper();
+    @Override
+    public Resources getResources() {
+    	return mAccentHelper.getResources(this, super.getResources());
+    }
+```
+
 ### AccentSwitch
 
 The library provides its own implementation of the native Switch widget. The advantage is that it is properly styled. To use it just reference it in your layout xml file providing the full classpath:
@@ -78,25 +89,6 @@ You can declare you variable as SearchView because AccentSearchView is a child o
 Menu menu = ...;
 SearchView searchView = (SearchView)menu.findItem(R.id.search).getActionView();
 ```
-
-### Indeterminate Progress Indicator
-
-It is also good to know that there is a little "enhancement" in the indeterminate horizontal progress indicator animation. The default animations show gaps moving from left to right. These gaps start slowly, they speed up until the middle and they slow down again towards the end. The problem is that we can only see this effect when the view is big enough. Usually, we will just see the first part of the animation, that means, the gaps accelerate until they disappear.
-
-HoloAccent fixes this by showing the whole animation even when the widget is small. On top of that, the size of the gaps is constant no matter what the size of the widget but respecting the size of the gaps.
-
-If you don't like this feature and you want to respect the original style, you have to turn to false the _enhancedIndeterminateProgress_ attribute. To do so, extend the HoloAccent theme (if you are not doing so already):
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:android="http://schemas.android.com/apk/res/android">
-	<style name="MyTheme" parent="Theme.HoloAccent.Light">
-		<item name="enhancedIndeterminateProgress">false</item>
-	</style>
-</resources>
-```
-
-Note that we are applying the _Theme.HoloAccent.Light_ theme but you can choose the variant you prefer. And of course, you will have to apply the theme in the _AndroidManifest_ file as usual.
-
 
 ### Explicit Dark Accent Color
 
