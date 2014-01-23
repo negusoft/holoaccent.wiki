@@ -1,6 +1,12 @@
 You will usually implement your Preferences screen by extending PreferenceActivity or PreferenceFragment. Then you will inflate the preferences by calling addPreferencesFromResource(). To customize your activity you just need to follow the steps described in the [basic setup guide](https://github.com/negusoft/holoaccent/wiki/Basic-HoloAccent-setup). Then, there are some additional points to take into account in order to fully apply the accent color. They are described in the following sections.
 
 
+### Using PreferencesActivity
+
+First of all, you shouldn't do this. _PreferenceActivity_ is deprecated so you should use _PreferenceFragment_ in stead, and then add them to your AccentActivity.
+
+If you insist in doing so, it is still possible. Have a look at the [setup without extending AccentActivity](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks#setup-without-extending-accentactivity) section in the [pro tips & tricks](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks) page.
+
 ### Dialog Preferences
 
 When we add a preference that displays a dialog when clicked, the dialog will not be properly styled. To avoid this HoloAccent provides custom classes that extend the native ones to apply the correct accent color. The classes are the following:
