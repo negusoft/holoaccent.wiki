@@ -21,11 +21,11 @@ IMPORTANT: always call paint() AFTER dialog.show().
 	dividerPainter.paint(dialog.getWindow());
 ```
 
-If you are launching the dialog from your Activity, you should use the AccentHelper instance. It is cleaner and so much cooler this way:
+If you are launching the dialog from your AccentActivity subclass, you should use the AccentHelper instance. It is cleaner and so much cooler this way:
 ``` java
 	Dialog dialog = ...;
 	dialog.show();
-	mAccentHelper.prepareDialog(this, dialog.getWindow());
+	getAccentHelper().prepareDialog(this, dialog.getWindow());
 ```
 
 ### Activity As A Dialog
@@ -40,6 +40,6 @@ And just like normal dialogs, we have to apply the accent color to the divider. 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		mAccentHelper.prepareDialog(this, getWindow());
+		getAccentHelper().prepareDialog(this, getWindow());
 	}
 ```
