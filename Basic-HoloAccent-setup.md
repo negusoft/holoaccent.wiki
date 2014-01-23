@@ -1,8 +1,31 @@
 This document explains the steps to use HoloAccent on your project. Remember that this is only valid for projects with a minimum SDK version of 14 (Ice Cream Sandwich 4.0) or higher. It is also a basic setup, more advanced topics are discussed in other documents.
 
 ###  1. Add HoloAccent to your project as a library
-On Eclipse, add the project to your workspace through "File > New > Project..." and select "Android Project From Existing Source" find the HoloAccent directory and accept. Then, right click on you project and select "Properties", there go to the "Android" section. There, press "Add..." and select HoloAccent from the list.
-(TODO: add AndroidStudio/Gradle setup)
+
+#### Eclipse 
+Add the project to your workspace through "File > New > Project..." and select "Android Project From Existing Source" find the HoloAccent directory and accept. Then, right click on you project and select "Properties", there go to the "Android" section. Then, press "Add..." and select HoloAccent from the list.
+
+#### Gradle (Android Studio)
+HoloAccent is available on Maven Central, so you can just add the dependency to your _build.gradle_ file:
+```
+dependencies {
+    repositories {
+        mavenCentral()
+    }
+    compile 'com.negusoft.holoaccent:library:0.9.1'
+}
+```
+
+#### Maven (not tested)
+Add the following dependency:
+```
+<dependency>
+  <groupId>com.negusoft.holoaccent</groupId>
+  <artifactId>library</artifactId>
+  <version>0.9.1</version>
+  <type>apklib</type>
+</dependency>
+```
 
 ###  2. Apply the HoloAccent theme on your Manifest
 First, you have to decide what theme to use. Each HoloAccent theme corresponds to a default Holo theme:
@@ -19,15 +42,19 @@ Then apply the theme to your application like this:
     ...
     </application>
 
-### 3. Add the resource management to your activities
-You have to add the following code to EVERY ACTIVITY in your project:
+### 3. Extend AccentActivity
+You have to extend the AccentActivity class in stead of activity. For example:
 ``` java
-    private final AccentHelper mAccentHelper = new AccentHelper();
-    @Override
-    public Resources getResources() {
-    	return mAccentHelper.getResources(this, super.getResources());
-    }
+public class MyActivity extends AccentActivity {
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.main);
+	}
+}
 ```
+You have do this for EVERY ACTIVITY in your app.
+
 ### 4. Change the default color
 You are now set up. To change the color of your choice, you have to override the "@color/ha__accent" and "@color/ha__accent_translucent" colors. For example, to set the accent color to red, create a "colors.xml" file under the "res/values" directory with the following content:
 ``` xml
