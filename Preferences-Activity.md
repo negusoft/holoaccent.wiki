@@ -1,11 +1,31 @@
-You will usually implement your Preferences screen by extending PreferenceActivity or PreferenceFragment. Then you will inflate the preferences by calling addPreferencesFromResource(). To customize your activity you just need to follow the steps described in the [basic setup guide](https://github.com/negusoft/holoaccent/wiki/Basic-HoloAccent-setup). Then, there are some additional points to take into account in order to fully apply the accent color. They are described in the following sections.
+You will usually implement your Preferences screen by extending PreferenceFragment. Then you will inflate the preferences by calling addPreferencesFromResource(). To customize your activity you just need to follow the steps described in the [basic setup guide](https://github.com/negusoft/holoaccent/wiki/Basic-HoloAccent-setup). Then, there are some additional points to take into account in order to fully apply the accent color. They are described in the following sections.
 
 
 ### Using PreferencesActivity
 
-First of all, you shouldn't do this. _PreferenceActivity_ is deprecated so you should use _PreferenceFragment_ in stead, and then add them to your AccentActivity.
+First of all, you shouldn't do this. _PreferenceActivity_ is deprecated so you should use _PreferenceFragment_ in stead, and then add them to your AccentActivity:
+``` java
+public class PreferencesActivity extends AccentActivity {
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		
+        	// Display the fragment as the main content.
+        	getFragmentManager().beginTransaction()
+                	.replace(android.R.id.content, new GeneralPreferenceFragment())
+                	.commit();
+	}
+	public static class GeneralPreferenceFragment extends PreferenceFragment {
+		@Override
+		public void onCreate(Bundle savedInstanceState) {
+			super.onCreate(savedInstanceState);
+			addPreferencesFromResource(R.xml.preferences);
+		}
+	}
+}
+```
 
-If you insist in doing so, it is still possible. Have a look at the [setup without extending AccentActivity](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks#setup-without-extending-accentactivity) section in the [pro tips & tricks](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks) page.
+If you insist in using PreferenceActivity, it is still possible. Have a look at the [setup without extending AccentActivity](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks#setup-without-extending-accentactivity) section in the [pro tips & tricks](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks) page.
 
 ### Dialog Preferences
 
