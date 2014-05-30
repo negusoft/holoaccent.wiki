@@ -3,7 +3,7 @@ This document explains the steps to use HoloAccent on your project. Remember tha
 ###  1. Add HoloAccent to your project as a library
 
 #### Eclipse 
-Add the project to your workspace through "File > New > Project..." and select "Android Project From Existing Source" find the HoloAccent directory and accept. Then, right click on you project and select "Properties", there go to the "Android" section. Then, press "Add..." and select HoloAccent from the list.
+Add the project to your workspace through "File > New > Project..." and select "Android Project From Existing Source" find the HoloAccent directory and accept. Then, right click on your project and select "Properties", there go to the "Android" section. Then, press "Add..." and select HoloAccent from the list.
 
 #### Gradle (Android Studio)
 HoloAccent is available on Maven Central, so you can just add the dependency to your _build.gradle_ file:
