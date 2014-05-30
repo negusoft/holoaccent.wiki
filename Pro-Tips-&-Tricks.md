@@ -35,6 +35,8 @@ Apart from those, HoloAccent provides some additional colorful button styles:
 - **buttonStyleSmallColored**: Colored version of buttonStyleSmall.
 - **buttonStyleSmallColoredBright**: Dark colored version of buttonStyleSmall.
 
+*each of the styles has an _inverse_ equivalent where its text color is just the opposite (i.e. buttonStyleColoredInverse).
+
 In the following example, there is a simple layout with three button. The first one with the _default_ style, the second is _colored_ and the third one has a _bright colored_ style.
 
 ```xml
