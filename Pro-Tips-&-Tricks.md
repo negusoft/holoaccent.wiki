@@ -10,6 +10,7 @@ In case, for any reason, you need to implement an activity that doesn't extend A
     	return mAccentHelper.getResources(this, super.getResources());
     }
 ```
+Note that the accent color will be taken from the theme in this example. If you want to override it, you can use another constructor of _AccentHelper_ where you pass the color explicitly.
 
 ### AccentSwitch
 
