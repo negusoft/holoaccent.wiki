@@ -22,27 +22,44 @@ Add the following dependency:
 <dependency>
   <groupId>com.negusoft.holoaccent</groupId>
   <artifactId>library</artifactId>
-  <version>0.9.1</version>
+  <version>1.0</version>
   <type>apklib</type>
 </dependency>
 ```
 
-###  2. Apply the HoloAccent theme on your Manifest
+###  2. Define a theme with your accent color
 First, you have to decide what theme to use. Each HoloAccent theme corresponds to a default Holo theme:
 - Theme.Holo > Theme.HoloAccent
 - Theme.Holo.Light > Theme.HoloAccent.Light
 - Theme.Holo.Light.DarkActionBar > Theme.HoloAccent.Light.DarkActionBar
 
-Then apply the theme to your application like this:
+*There are other _ColoredActionBar_ themes available. This is further explained in another wiki page.
+
+Create a "styles.xml" file under the "res/values" directory. There we create the style that we will apply as a theme. For example this will be the content of the file with red accent color based on the _Theme.HoloAccent.Light_ theme:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<style name="AppTheme" parent="Theme.HoloAccent.Light">
+		<item name="accentColor">#ff0000</item>
+	</style>
+</resources>
+```
+
+Note that we set the color with the _accentColor_ attribute. If you want to use another color just change this value.
+
+###  3. Apply the theme in your Manifest
+
+Simply apply the theme to your application like this:
 
     <application
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.HoloAccent.Light" >
+        android:theme="@style/AppTheme" >
     ...
     </application>
 
-### 3. Extend AccentActivity
+### 4. Extend AccentActivity
 You have to extend the AccentActivity class in stead of activity. For example:
 ``` java
 public class MyActivity extends AccentActivity {
@@ -55,15 +72,4 @@ public class MyActivity extends AccentActivity {
 ```
 You have do this for EVERY ACTIVITY in your app.
 
-### 4. Change the default color
-You are now set up. To change the color of your choice, you have to override the "@color/ha__accent" and "@color/ha__accent_translucent" colors. For example, to set the accent color to red, create a "colors.xml" file under the "res/values" directory with the following content:
-``` xml
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ha__accent">#ff0000</color>
-    <color name="ha__accent_translucent">#66ff0000</color>
-</resources>
-```
-Note that the value of "ha__accent" and "ha__accent_translucent" is the same, except that the second one contains "66" before, which indicates the opacity of the color.
-
-Change these values and run the app again to see the result.
+You are now ready to run the app. Remember, to change the accent color, just change the value in _styles.xml_ and rebuild the app to see the result.
