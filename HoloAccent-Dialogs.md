@@ -29,6 +29,35 @@ If you are launching the dialog from your AccentActivity subclass, you should us
 ```
 
 ### Activity As A Dialog
+
+The recommended way to display dialogs is to use DialogFragments. To do so with HoloAccent you just have to make your class extend AccentDialogFragment in stead of DialogFragment, this will take care of setting the accent color correctly.
+``` java
+public class SimpleDialogFragment extends AccentDialogFragment {
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setTitle(R.string.dialog_fragment_title)
+                .setMessage(R.string.dialog_message)
+                .setPositiveButton(R.string.dialog_button_positive,
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                // positive action
+                            }
+                        }
+                )
+                .setNegativeButton(R.string.dialog_button_negative,
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                // negative action
+                            }
+                        }
+                );
+        return builder.create();
+    }
+}
+```
+
+### Activity As A Dialog
 The last option is to start an Activity with a "dialog theme". Usually you apply the "Theme.Holo.Dialog" to your Activity and start the it normally. In our case, we will replace the theme by "Theme.HoloAccent.Dialog" or "Theme.HoloAccent.Light.Dialog":
 
         <activity
