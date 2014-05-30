@@ -28,7 +28,7 @@ If you are launching the dialog from your AccentActivity subclass, you should us
 	getAccentHelper().prepareDialog(this, dialog.getWindow());
 ```
 
-### Activity As A Dialog
+### DialogFragment
 
 The recommended way to display dialogs is to use DialogFragments. To do so with HoloAccent you just have to make your class extend AccentDialogFragment in stead of DialogFragment, this will take care of setting the accent color correctly.
 ``` java
