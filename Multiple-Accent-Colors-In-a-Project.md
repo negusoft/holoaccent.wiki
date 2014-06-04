@@ -59,7 +59,7 @@ We will imagine a simple application with three activities: MainActivity, SubAct
 ```
 Notice that the MainActivity doesn't explicitly specify a 'android:theme' attribute. This means that it will take the default value specified in the application: ThemeRed. Remember also that the activities have to be set up as explained in the [basic setup guide](https://github.com/negusoft/holoaccent/wiki/Basic-HoloAccent-setup).
 
-### Override the Accent Color On Code
+### Override the Accent Color in Code
 
 You can override the accent color specified in the theme by overriding the _getOverrideAccentColor()_ method in your AccentActivity:
 
