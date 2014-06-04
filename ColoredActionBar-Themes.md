@@ -49,3 +49,28 @@ For example, let's define a theme where the action bar has a transparent backgro
 </style>
 ```
 
+### Launch Style
+
+When you first start an app where the first activity has a ColoredActionBar style, you may notice that the actionbar is not colored for a fraction of a second, and then it gets colored. Most people will not really mind this glitch, but it is possible to make the activity be correctly styled from the start.
+
+We will extend the appropriate actionbar style and we will set the background explicitly, this will make it possible for android to preload it and show it from the start. The actionbar style that needs to be extended depends on the theme we are using:
+
+- Default ColoredActionBar -> HoloAccent.ActionBar.Colored
+- ColoredActionBar (Inverse) -> HoloAccent.ActionBar.Colored.Inverse
+- Light ColoredActionBar -> HoloAccent.ActionBar.Light.Solid.Colored
+- Light ColoredActionBar (Inverse) -> HoloAccent.ActionBar.Light.Solid.Inverse.Colored
+
+So the result would be the following with a red background:
+
+```xml
+<style name="MyTheme" parent="Theme.HoloAccent.Light.ColoredActionBar.Inverse">
+    <item name="accentColor">#FF0000</item>
+    <item name="android:actionBarStyle">@style/MyActionBarStyle</item>
+</style>
+
+<style name="MyActionBarStyle" parent="HoloAccent.ActionBar.Light.Solid.Inverse.Colored">
+    <item name="android:background">#FF0000</item>
+</style>
+```
+
+It is important to note that since we define the color explicitly, we can not override it in code (with _getOverrideAccentColor()_). In case you need to do so, you could just accept this glitch, or you can set this theme only to the launch activity, the first one to be shown. This is actually what the sample app does.
