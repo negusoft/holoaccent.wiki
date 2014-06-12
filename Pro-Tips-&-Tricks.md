@@ -12,6 +12,22 @@ In case, for any reason, you need to implement an activity that doesn't extend A
 ```
 Note that the accent color will be taken from the theme in this example. If you want to override it, you can use another constructor of _AccentHelper_ where you pass the color explicitly.
 
+``` java
+    private final AccentHelper mAccentHelper = new AccentHelper();
+    @Override
+    public Resources getResources() {
+    	return mAccentHelper.getResources(this, super.getResources());
+    }
+```
+
+### Support Library: ActionBarActivity & FragmentActivity
+
+First of all, remember that HoloAccent supports Android 4.0+ (minSdkVersion="14"). This means that you don't need the support implementation of the action bar. So if you are using _ActionBarActivity_, consider replacing it by _FragmentActivity_, or even _Activity_.
+
+If you need to use _FragmentActivity_, you could just do what is described in the previous point: Setup Without Extending AccentActivity.
+
+Otherwise, you can use the [AccentFragmentActivity](https://github.com/negusoft/holoaccent/blob/master/HoloAccentExample/src/com/negusoft/holoaccent/example/activity/AccentFragmentActivity.java) implementations provided in the sample app. Just copy it into your project and let your activities extend it.
+
 
 ### Explicit Dark Accent Color
 
