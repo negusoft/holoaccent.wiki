@@ -28,6 +28,8 @@ If you need to use _FragmentActivity_, you could just do what is described in th
 
 Otherwise, you can use the [AccentFragmentActivity](https://github.com/negusoft/holoaccent/blob/master/HoloAccentExample/src/com/negusoft/holoaccent/example/activity/AccentFragmentActivity.java) implementations provided in the sample app. Just copy it into your project and let your activities extend it.
 
+Likewise, you can use the [AccentSupportDialogFragment](https://github.com/negusoft/holoaccent/blob/master/HoloAccentExample/src/com/negusoft/holoaccent/example/fragment/AccentSupportDialogFragment.java) implementations provided in the sample app too. Just copy it into your project and let your dialog fragments extend it.
+
 
 ### Explicit Dark Accent Color
 
