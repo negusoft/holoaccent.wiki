@@ -57,6 +57,9 @@ public class SimpleDialogFragment extends AccentDialogFragment {
 }
 ```
 
+If you are using the support library, it provides its own DialogFragment implementation. It that case, you should have a look at the [Support Library section](https://github.com/negusoft/holoaccent/wiki/Pro-Tips-&-Tricks#support-library-actionbaractivity--fragmentactivity) in the _Pro Tips & Tricks_ wiki page.
+
+
 ### Activity As A Dialog
 The last option is to start an Activity with a "dialog theme". Usually you apply the "Theme.Holo.Dialog" to your Activity and start the it normally. In our case, we will replace the theme by "Theme.HoloAccent.Dialog" or "Theme.HoloAccent.Light.Dialog":
 
