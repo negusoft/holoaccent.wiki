@@ -12,7 +12,7 @@ dependencies {
     repositories {
         mavenCentral()
     }
-    compile 'com.negusoft.holoaccent:library:1.0.1'
+    compile 'com.negusoft.holoaccent:library:1.1'
 }
 ```
 
